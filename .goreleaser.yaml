@@ -55,27 +55,24 @@ changelog:
       - "^test:"
       - "^chore:"
 
-# The Homebrew formula is written to tap/typetest.rb in this same repository.
+# The Homebrew cask is written to Casks/typetest.rb in this same repository.
 # Users install with:
 #   brew tap lleadbet/typetest https://github.com/lleadbet/typetest
-#   brew install typetest
-brews:
+#   brew install lleadbet/typetest/typetest
+homebrew_casks:
   - name: typetest
+    binaries:
+      - typetest
     repository:
       owner: lleadbet
       name: typetest
       branch: main
       token: "{{ .Env.GITHUB_TOKEN }}"
-    directory: tap
+    directory: Casks
     homepage: "https://github.com/lleadbet/typetest"
     description: "A typing test for your terminal"
-    license: "MIT"
     commit_author:
       name: goreleaserbot
       email: bot@goreleaser.com
-    commit_msg_template: "chore: update homebrew formula for {{ .ProjectName }} {{ .Tag }}"
-    install: |
-      bin.install "typetest"
-    test: |
-      system "#{bin}/typetest", "--help"
+    commit_msg_template: "chore: update homebrew cask for {{ .ProjectName }} {{ .Tag }}"
     skip_upload: auto

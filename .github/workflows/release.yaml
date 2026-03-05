@@ -1,12 +1,20 @@
 # This workflow runs GoReleaser whenever a version tag (e.g., v0.1.0) is pushed.
 # It builds binaries for all supported platforms, creates a GitHub release with
-# the archives and checksums, and updates the Homebrew formula in tap/.
+# the archives and checksums, and updates the Homebrew cask in Casks/.
+#
+# It can also be triggered manually from the Actions tab. Provide the existing
+# tag you want to re-release (e.g. v0.1.0) as the input.
 name: release
 
 on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (e.g. v0.1.0)"
+        required: true
 
 # contents:write is required for GoReleaser to create the GitHub release and
 # to push the updated Homebrew formula back to this repository.
@@ -22,6 +30,7 @@ jobs:
         with:
           # Full history is needed for GoReleaser's changelog generation.
           fetch-depth: 0
+          ref: ${{ github.event.inputs.tag || github.ref }}
 
       - name: Set up Go
         uses: actions/setup-go@v5
