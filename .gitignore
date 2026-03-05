@@ -1,0 +1,34 @@
+# Binaries for programs and plugins
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+
+# Build output
+/bin/
+build/
+dist/
+pkg/
+out/
+
+# Coverage/profile output
+*.out
+coverage.out
+*.coverprofile
+*.prof
+
+# Dependency directories (uncomment if you don't vendor deps)
+# vendor/
+
+# Go workspace and modules (optional)
+# go.work
+
+# IDE / editor temporary files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+typetest
